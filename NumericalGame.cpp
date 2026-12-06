@@ -1,5 +1,7 @@
 #include "NumericalGame.h"
 
+// ==================== NumericalBoard ====================
+
 NumericalBoard::NumericalBoard() : bgf::Board<int>(3, 3, 0) {}
 
 bool NumericalBoard::valid_number_now(int num) const {
@@ -51,18 +53,43 @@ bool NumericalBoard::is_draw(const bgf::Player<int>& player) const {
     return (n_moves == 9) && !is_win(player);
 }
 
+std::vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int symbol) const {
+    std::vector<bgf::Move<int>> moves;
+    bool want_odd = (symbol % 2 == 1); // 1 -> Player 1 (Odd), 2 -> Player 2 (Even)
+
+    for (int num = (want_odd ? 1 : 2); num <= 9; num += 2) {
+        if (used_numbers.count(num) == 0) {
+            for (int i = 0; i < rows; ++i) {
+                for (int j = 0; j < columns; ++j) {
+                    if (board[i][j] == 0) {
+                        moves.emplace_back(i, j, num);
+                    }
+                }
+            }
+        }
+    }
+    return moves;
+}
+
+// ==================== NumericalConsoleUI ====================
+
 NumericalConsoleUI::NumericalConsoleUI() : bgf::ConsoleUI<int>(3) {}
 
 std::array<std::shared_ptr<bgf::Player<int>>, 2> NumericalConsoleUI::setup_players() {
-    std::string p1_name = this->prompt_player_name("Player 1 (Odd: 1,3,5,7,9)");
-    bgf::PlayerType p1_type = this->prompt_player_type("Player 1");
+    auto create_player = [this](const std::string& label, int id_symbol) -> std::shared_ptr<bgf::Player<int>> {
+        std::string name = this->prompt_player_name(label);
+        bgf::PlayerType type = this->prompt_player_type(label);
 
-    std::string p2_name = this->prompt_player_name("Player 2 (Even: 2,4,6,8)");
-    bgf::PlayerType p2_type = this->prompt_player_type("Player 2");
+        if (type == bgf::PlayerType::RANDOM || type == bgf::PlayerType::AI) {
+            return std::make_shared<bgf::RandomPlayer<int>>(name, id_symbol);
+        }
+        return std::make_shared<bgf::Player<int>>(name, id_symbol, bgf::PlayerType::HUMAN);
+    };
 
-    auto p1 = std::make_shared<bgf::Player<int>>(p1_name, 1, p1_type);
-    auto p2 = std::make_shared<bgf::Player<int>>(p2_name, 2, p2_type);
-    return { p1, p2 };
+    return {
+        create_player("Player 1 (Odd: 1,3,5,7,9)", 1),
+        create_player("Player 2 (Even: 2,4,6,8)", 2)
+    };
 }
 
 std::optional<bgf::Move<int>> NumericalConsoleUI::get_human_move(const bgf::Player<int>& player) {

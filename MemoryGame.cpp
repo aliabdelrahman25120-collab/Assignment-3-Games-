@@ -1,4 +1,4 @@
-#include "MemoryTicTacToe.h"
+#include "MemoryGame.h"
 
 namespace bgf {
 
