@@ -1,0 +1,7 @@
+.vs/
+.idea/
+cmake-build-*/
+x64/
+*.exe
+*.obj
+*.user
