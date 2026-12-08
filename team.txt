@@ -1,0 +1,37 @@
+SECTION:        S31_S32
+
+ZIP_FILE:       CS213_A3_Part1_S31_S32_20250401_20250681_20250790.zip
+
+
+ID1:            20250401
+
+NAME1:          Ali Abdelrahman Ali
+
+FILES1:          main.cpp,Report.pdf,team.txt
+
+
+
+ID2:            20250681
+
+NAME2:          Mohab Waled Mohamed
+
+FILES2:         NumericalGame.h, NumericalGame.cpp
+
+
+
+
+ID3:            20250790
+
+NAME3:          Yousef Mohamed Abdelsamie
+
+FILES3:         MemoryGame.h,  MemoryGame.cpp
+
+
+
+GITHUB:         https://github.com/aliabdelrahman25120-collab/Assignment-3-Games-
+
+
+VIDEO_DESIGN:   
+
+
+VIDEO_GUI:      
