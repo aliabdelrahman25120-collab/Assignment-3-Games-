@@ -1,12 +1,11 @@
 #include <iostream>
 #include <limits>
 #include <memory>
+
 #include "BoardGame_Framework.h"
-#include "XO_Game.h"
 #include "NumericalGame.h"
 #include "MemoryGame.h"
 
-// Template helper to launch any board game using bgf::GameEngine<T>
 template <typename T, typename BoardType, typename UIType>
 void start_game() {
     auto board = std::make_shared<BoardType>();
@@ -22,9 +21,8 @@ int main() {
         std::cout << "\n========================================\n";
         std::cout << "      FCAI Board Game Arcade (CS213)    \n";
         std::cout << "========================================\n";
-        std::cout << "1. Classic X-O (3x3)\n";
-        std::cout << "2. Numerical Tic-Tac-Toe\n";
-        std::cout << "3. Memory Tic-Tac-Toe\n";
+        std::cout << "1. Numerical Tic-Tac-Toe\n";
+        std::cout << "2. Memory Tic-Tac-Toe\n";
         std::cout << "0. Exit\n";
         std::cout << "Choose a game: ";
 
@@ -38,19 +36,16 @@ int main() {
 
         switch (choice) {
             case 1:
-                start_game<char, XOBoard, XOConsoleUI>();
-                break;
-            case 2:
                 start_game<int, NumericalBoard, NumericalConsoleUI>();
                 break;
-            case 3:
+            case 2:
                 start_game<char, bgf::MemoryTTT_Board, bgf::MemoryTTT_UI>();
                 break;
             case 0:
                 std::cout << "Goodbye!\n";
                 return 0;
             default:
-                std::cout << "Invalid choice. Please select 0, 1, 2, or 3.\n";
+                std::cout << "Invalid choice. Please select 0, 1, or 2.\n";
                 break;
         }
     }

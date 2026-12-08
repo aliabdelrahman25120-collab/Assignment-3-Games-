@@ -1,7 +1,5 @@
 #pragma once
-
 #include "BoardGame_Framework.h"
-
 namespace bgf {
     class MemoryTTT_Board : public Board<char> {
     public:
