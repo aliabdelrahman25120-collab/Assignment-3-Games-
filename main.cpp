@@ -1,52 +1,61 @@
-#include <iostream>
-#include <limits>
-#include <memory>
-
 #include "BoardGame_Framework.h"
-#include "NumericalGame.h"
-#include "MemoryGame.h"
-
-template <typename T, typename BoardType, typename UIType>
-void start_game() {
-    auto board = std::make_shared<BoardType>();
-    auto ui = std::make_shared<UIType>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<T> engine(board, players, ui);
-    engine.run();
-}
+#include "FourByFourTTT.h"
+#include "PyramidTTT.h"
+#include "InfinityTTT.h"
+#include "MemoryTTT.h"
 
 int main() {
-    while (true) {
-        std::cout << "\n========================================\n";
-        std::cout << "      FCAI Board Game Arcade (CS213)    \n";
-        std::cout << "========================================\n";
-        std::cout << "1. Numerical Tic-Tac-Toe\n";
-        std::cout << "2. Memory Tic-Tac-Toe\n";
-        std::cout << "0. Exit\n";
-        std::cout << "Choose a game: ";
+    int choice = 0;
 
-        int choice;
+    while (true) {
+        std::cout << "\n=== Board Games Menu ===\n"
+                  << "1. 4x4 Tic-Tac-Toe\n"
+                  << "2. Pyramid Tic-Tac-Toe\n"
+                  << "3. Infinity Tic-Tac-Toe\n"
+                  << "4. Memory Tic-Tac-Toe\n"
+                  << "0. Exit\n"
+                  << "Choose a game: ";
+
         if (!(std::cin >> choice)) {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "Invalid input! Please enter a number.\n";
             continue;
         }
 
-        switch (choice) {
-            case 1:
-                start_game<int, NumericalBoard, NumericalConsoleUI>();
-                break;
-            case 2:
-                start_game<char, bgf::MemoryTTT_Board, bgf::MemoryTTT_UI>();
-                break;
-            case 0:
-                std::cout << "Goodbye!\n";
-                return 0;
-            default:
-                std::cout << "Invalid choice. Please select 0, 1, or 2.\n";
-                break;
+        if (choice == 0) break;
+
+        if (choice == 1) {
+            auto board = std::make_shared<FourByFourBoard>();
+            auto ui = std::make_shared<FourByFourUI>();
+            auto players = ui->setup_players();
+            bgf::GameEngine<char> engine(board, players, ui);
+            engine.run();
+        }
+        else if (choice == 2) {
+            auto board = std::make_shared<PyramidBoard>();
+            auto ui = std::make_shared<PyramidUI>();
+            auto players = ui->setup_players();
+            bgf::GameEngine<char> engine(board, players, ui);
+            engine.run();
+        }
+        else if (choice == 3) {
+            auto board = std::make_shared<InfinityBoard>();
+            auto ui = std::make_shared<InfinityUI>();
+            auto players = ui->setup_players();
+            bgf::GameEngine<char> engine(board, players, ui);
+            engine.run();
+        }
+        else if (choice == 4) {
+            auto board = std::make_shared<bgf::MemoryTTT_Board>();
+            auto ui = std::make_shared<bgf::MemoryTTT_UI>();
+            auto players = ui->setup_players();
+            bgf::GameEngine<char> engine(board, players, ui);
+            engine.run();
+        }
+        else {
+            std::cout << "Invalid choice.\n";
         }
     }
+
+    return 0;
 }
