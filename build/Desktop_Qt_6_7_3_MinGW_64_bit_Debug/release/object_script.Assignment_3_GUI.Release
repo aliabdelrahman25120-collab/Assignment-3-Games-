@@ -1,0 +1,12 @@
+release/gui_main.o
+release/NumericalGame.o
+release/MemoryTTT.o
+release/SUS_Game.o
+release/FourInARow_Game.o
+release/FourByFourTTT.o
+release/PyramidTTT.o
+release/InfinityTTT.o
+release/DiamondTTT.o
+release/FiveByFive_Game.o
+release/MisereTTT.o
+release/WordTicTacToe_Game.o
