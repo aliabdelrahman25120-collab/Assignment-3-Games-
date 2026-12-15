@@ -1,0 +1,25 @@
+#pragma once
+
+#include "BoardGame_Framework.h"
+
+class FiveByFiveBoard : public bgf::Board<char> {
+private:
+    static constexpr char BLANK = ' ';
+    int count_three_in_a_row(char sym) const;
+
+public:
+    FiveByFiveBoard();
+
+    bool update_board(const bgf::Move<char>& move) override;
+    bool is_win(const bgf::Player<char>& player) const override;
+    bool is_lose(const bgf::Player<char>& player) const override;
+    bool is_draw(const bgf::Player<char>& player) const override;
+};
+
+class FiveByFiveConsoleUI : public bgf::ConsoleUI<char> {
+public:
+    FiveByFiveConsoleUI();
+
+    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players();
+    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
+};
