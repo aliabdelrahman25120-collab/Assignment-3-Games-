@@ -99,6 +99,19 @@ bool FourInARowBoard::is_draw(const bgf::Player<char> &player) const
     return (n_moves == rows * columns) && !is_win(player) && !is_lose(player);
 }
 
+std::vector<bgf::Move<char>> FourInARowBoard::get_valid_moves(char symbol) const
+{
+    std::vector<bgf::Move<char>> moves;
+    for (int c = 0; c < columns; ++c)
+    {
+        if (board[0][c] == BLANK)
+        {
+            moves.emplace_back(0, c, symbol);
+        }
+    }
+    return moves;
+}
+
 FourInARowConsoleUI::FourInARowConsoleUI() : bgf::ConsoleUI<char>(3) {}
 
 std::array<std::shared_ptr<bgf::Player<char>>, 2> FourInARowConsoleUI::setup_players()
@@ -109,8 +122,14 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> FourInARowConsoleUI::setup_pla
     std::string p2_name = this->prompt_player_name("Player 2 (O)");
     bgf::PlayerType p2_type = this->prompt_player_type("Player 2");
 
-    auto p1 = std::make_shared<bgf::Player<char>>(p1_name, 'X', p1_type);
-    auto p2 = std::make_shared<bgf::Player<char>>(p2_name, 'O', p2_type);
+    std::shared_ptr<bgf::Player<char>> p1 = (p1_type == bgf::PlayerType::HUMAN)
+                                                ? std::make_shared<bgf::Player<char>>(p1_name, 'X', p1_type)
+                                                : std::make_shared<bgf::RandomPlayer<char>>(p1_name, 'X');
+
+    std::shared_ptr<bgf::Player<char>> p2 = (p2_type == bgf::PlayerType::HUMAN)
+                                                ? std::make_shared<bgf::Player<char>>(p2_name, 'O', p2_type)
+                                                : std::make_shared<bgf::RandomPlayer<char>>(p2_name, 'O');
+
     return {p1, p2};
 }
 

@@ -1,7 +1,10 @@
-#include "MemoryGame.h"
+#include "MemoryTTT.h"
 
 namespace bgf {
+
+
     MemoryTTT_Board::MemoryTTT_Board() : Board<char>(3, 3, ' ') {}
+
     bool MemoryTTT_Board::update_board(const Move<char>& move) {
         int x = move.get_x();
         int y = move.get_y();

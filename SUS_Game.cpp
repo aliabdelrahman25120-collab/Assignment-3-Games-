@@ -1,5 +1,6 @@
 #include "SUS_Game.h"
 #include <cctype>
+#include <limits>
 
 SUSBoard::SUSBoard() : bgf::Board<char>(3, 3, BLANK) {}
 
@@ -81,6 +82,22 @@ bool SUSBoard::is_draw(const bgf::Player<char> &) const
     return (n_moves == 9) && (count_sus_sequences() == 0);
 }
 
+std::vector<bgf::Move<char>> SUSBoard::get_valid_moves(char symbol) const
+{
+    std::vector<bgf::Move<char>> moves;
+    for (int r = 0; r < rows; ++r)
+    {
+        for (int c = 0; c < columns; ++c)
+        {
+            if (board[r][c] == BLANK)
+            {
+                moves.emplace_back(r, c, symbol);
+            }
+        }
+    }
+    return moves;
+}
+
 SUSConsoleUI::SUSConsoleUI() : bgf::ConsoleUI<char>(3) {}
 
 std::array<std::shared_ptr<bgf::Player<char>>, 2> SUSConsoleUI::setup_players()
@@ -91,8 +108,14 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> SUSConsoleUI::setup_players()
     std::string p2_name = this->prompt_player_name("Player 2 (U)");
     bgf::PlayerType p2_type = this->prompt_player_type("Player 2");
 
-    auto p1 = std::make_shared<bgf::Player<char>>(p1_name, 'S', p1_type);
-    auto p2 = std::make_shared<bgf::Player<char>>(p2_name, 'U', p2_type);
+    std::shared_ptr<bgf::Player<char>> p1 = (p1_type == bgf::PlayerType::HUMAN)
+                                                ? std::make_shared<bgf::Player<char>>(p1_name, 'S', p1_type)
+                                                : std::make_shared<bgf::RandomPlayer<char>>(p1_name, 'S');
+
+    std::shared_ptr<bgf::Player<char>> p2 = (p2_type == bgf::PlayerType::HUMAN)
+                                                ? std::make_shared<bgf::Player<char>>(p2_name, 'U', p2_type)
+                                                : std::make_shared<bgf::RandomPlayer<char>>(p2_name, 'U');
+
     return {p1, p2};
 }
 
