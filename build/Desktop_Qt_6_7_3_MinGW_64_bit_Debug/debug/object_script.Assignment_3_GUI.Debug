@@ -1,0 +1,12 @@
+debug/gui_main.o
+debug/NumericalGame.o
+debug/MemoryTTT.o
+debug/SUS_Game.o
+debug/FourInARow_Game.o
+debug/FourByFourTTT.o
+debug/PyramidTTT.o
+debug/InfinityTTT.o
+debug/DiamondTTT.o
+debug/FiveByFive_Game.o
+debug/MisereTTT.o
+debug/WordTicTacToe_Game.o
