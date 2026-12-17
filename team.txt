@@ -1,37 +1,20 @@
 SECTION:        S31_S32
-
-ZIP_FILE:       CS213_A3_Part1_S31_S32_20250401_20250681_20250790.zip
-
+ZIP_FILE:       A3_S31_S32_Part2_Mohamed_20250401_20250681_20250790.zip
 
 ID1:            20250401
-
 NAME1:          Ali Abdelrahman Ali
-
-FILES1:          main.cpp,Report.pdf,team.txt
-
-
+EMAIL1:         ali.abdelrahman25120@gmail.com
+FILES1:         main.cpp, SUS_Game.h, SUS_Game.cpp, FourInARow_Game.h, FourInARow_Game.cpp, gui_main.cpp (core Qt GUI architecture, SUS & Four-in-a-Row GUI), Assignment_3_GUI.pro, Report.pdf, team.txt
 
 ID2:            20250681
-
 NAME2:          Mohab Waled Mohamed
-
-FILES2:         NumericalGame.h, NumericalGame.cpp
-
-
-
+EMAIL2:         mohabwaled156@gmail.com
+FILES2:         NumericalGame.h, NumericalGame.cpp, FiveByFive_Game.h, FiveByFive_Game.cpp, WordTicTacToe_Game.h, WordTicTacToe_Game.cpp, gui_main.cpp (Numerical, 5x5 & Word TTT GUI controls), dic.txt
 
 ID3:            20250790
-
 NAME3:          Yousef Mohamed Abdelsamie
-
-FILES3:         MemoryGame.h,  MemoryGame.cpp
-
-
+EMAIL3:         yousefrahed2007@gmail.com
+FILES3:         MemoryTTT.h, MemoryTTT.cpp, FourByFourTTT.h, FourByFourTTT.cpp, PyramidTTT.h, PyramidTTT.cpp, InfinityTTT.h, InfinityTTT.cpp, DiamondTTT.h, DiamondTTT.cpp, MisereTTT.h, MisereTTT.cpp, gui_main.cpp (Pyramid, Diamond, 4x4, Memory, Infinity & Misere GUI)
 
 GITHUB:         https://github.com/aliabdelrahman25120-collab/Assignment-3-Games-
-
-
-VIDEO_DESIGN:   
-
-
-VIDEO_GUI:      
+VIDEO_DESIGN:   https://drive.google.com/drive/folders/17oMBaWcwe9dqZBfmcVSV8FZNe998cdDC
